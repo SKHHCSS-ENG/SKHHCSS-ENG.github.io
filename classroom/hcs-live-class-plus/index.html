@@ -2530,6 +2530,20 @@
       max-width: min(18rem, calc(100vw - 9rem));
       padding-right: var(--studio-header-chip);
     }
+    /* Plus-only: the extra More chip in the header pin leaves less
+       room in the first track than original Live Class at phone width,
+       which clipped the selected class name (e.g. “1A • Junior English
+       (24)” became “1A • Junior Englis”). Keep the dropdown at least
+       as wide as that sample label; if it will not fit beside the
+       Class button, wrap the dropdown onto its own row. 1440 layout
+       is unchanged because the name still fits on one line. */
+    #studioHeaderCluster > div:first-child {
+      flex-wrap: wrap;
+    }
+    #classSelect {
+      flex: 1 1 auto;
+      min-width: calc(13em + var(--studio-header-chip) + var(--studio-space));
+    }
     #btnOpenClassModal {
       margin: 0;
       display: inline-flex;
