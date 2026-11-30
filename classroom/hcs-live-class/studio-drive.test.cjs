@@ -293,8 +293,10 @@ test('Studio chrome keeps local Save / Load and adds the Drive chips after them'
   var online = html.indexOf('id="btnSaveOnline"');
   var open = html.indexOf('id="btnOpenPlan"');
   assert.ok(save > 0 && load > save && online > load && open > online);
-  assert.match(html, /id="btnSaveOnline"[^>]*>\s*Save Online\s*</);
-  assert.match(html, /id="btnOpenPlan"[^>]*>\s*Load Online\s*</);
+  assert.match(html, /id="btnSaveOnline"[^>]*data-tip="Save Online"/);
+  assert.match(html, /id="btnSaveOnline"[^>]*aria-label="Save Online"/);
+  assert.match(html, /id="btnOpenPlan"[^>]*data-tip="Load Online"/);
+  assert.match(html, /id="btnOpenPlan"[^>]*aria-label="Load Online"/);
   assert.match(html, /id="btnBackupJson"/);
   assert.match(html, /id="importJsonInput"/);
   assert.match(html, /id="planSheetTitle"/);

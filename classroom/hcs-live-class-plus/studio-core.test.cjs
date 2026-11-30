@@ -147,7 +147,8 @@ test('the core stays free of Drive and skins while Plus keeps Spark', function (
   assert.match(html, /id="btnSkinMinimalist"[^>]*>Minimalist</);
   assert.match(html, /hcsLiveClassPlus_skin_v1/);
   const coreCss = html.slice(html.indexOf('<style>'), html.lastIndexOf('</style>'));
-  assert.doesNotMatch(coreCss, /data-skin="spark"/);
+  assert.doesNotMatch(coreCss, /score-burst|spark-tier|spark-fire|sparkBurst|sparkRing|emberPulse/);
+  assert.match(coreCss, /html\[data-skin="spark"\] #studioToolbar button\.tb-icon-btn/);
 });
 
 test('Drive OAuth paths and seating storage keys stay put', function () {

@@ -30,17 +30,18 @@ function assertPageChrome(html, label) {
   assert.match(cluster, /<svg[^>]*stroke=/);
 
   const utils = sliceBetween(html, 'id="studioHeaderUtilities"', 'class="studio-header-pin"');
-  const order = ['btnToggleTimerPanel', 'btnOpenPickerModal', 'btnToggleSound', 'btnOpenWhiteboard', 'btnToggleStudioBands'];
+  const order = ['btnToggleTimerPanel', 'btnToggleSound', 'btnOpenWhiteboard', 'btnToggleStudioBands', 'btnOpenPickerModal'];
   let at = -1;
   order.forEach(function (id) {
     const next = utils.indexOf('id="' + id + '"');
     assert.ok(next > at, label + ' header order ' + id);
     at = next;
   });
-  assert.match(utils, /hidden sm:inline">Board</);
-  assert.match(utils, /aria-label="Whiteboard"/);
-  assert.match(utils, /🖊️/);
-  assert.doesNotMatch(utils, /<svg/);
+  assert.match(utils, /id="btnOpenWhiteboard"[^>]*aria-label="Whiteboard"/);
+  assert.match(utils, /id="btnOpenWhiteboard"[^>]*data-tip="Whiteboard"/);
+  assert.match(utils, /id="btnOpenWhiteboard"[\s\S]*<svg class="hdr-svg"/);
+  assert.match(utils, /id="btnOpenWhiteboard"[\s\S]*<span class="sr-only">Board<\/span>/);
+  assert.doesNotMatch(utils, /🖊️/);
   assert.doesNotMatch(utils, /btnOpenPodiumModal|btnExportCsv/);
 
   const toolbar = sliceBetween(html, 'id="studioToolbarRow"', 'id="studioWorkspace"');
@@ -49,8 +50,9 @@ function assertPageChrome(html, label) {
   const upper = lineSplit[1];
   const lower = lineSplit[2];
   assert.ok(upper.indexOf('id="btnOpenPlan"') < upper.indexOf('id="btnExportCsv"'), label + ' Export after Load online');
-  assert.match(upper, />\s*Export CSV\s*</);
-  assert.match(upper, /aria-label="Export CSV"/);
+  assert.match(upper, /id="btnExportCsv"[^>]*data-tip="Export CSV"/);
+  assert.match(upper, /id="btnExportCsv"[^>]*aria-label="Export CSV"/);
+  assert.match(upper, /id="btnExportCsv"[^>]*class="[^"]*tb-icon-btn/);
   assert.match(upper, /HISTORY/);
   assert.doesNotMatch(lower, /btnExportCsv/);
   assert.match(lower, /SEATING/);
@@ -99,8 +101,12 @@ test('the board is memory only and does not join Ask or Dict', function () {
   assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB/);
   assert.doesNotMatch(src + css, /HcsStudioDrive|gapi/);
   assert.match(src, /data-wb-tool="highlighter"[^>]*aria-label="Highlighter"/);
-  assert.match(src, /✏️|🖍️|🧽|🔤|↩️|↪️|🗑️/);
-  assert.match(src, /id="wbClose"[^>]*>X</);
+  assert.match(src, /data-wb-tool="pen"[^>]*data-tip="Pen"/);
+  assert.match(src, /data-wb-tool="highlighter"[^>]*data-tip="Highlighter"/);
+  assert.match(src, /class="wb-svg"/);
+  assert.doesNotMatch(src, /✏️|🖍️|🧽|🔤|↩️|↪️|🗑️/);
+  assert.match(src, /id="wbClose"[^>]*data-tip="Close"/);
+  assert.doesNotMatch(src, /id="wbClose"[^>]*>X</);
   assert.match(src, /aria-label="Close"/);
   assert.doesNotMatch(src, /id="wbClose">Close</);
   assert.match(src, /id="wbBrand"/);
