@@ -3211,6 +3211,358 @@
       border-color: var(--skin-line);
       color: var(--skin-muted);
     }
+  
+    /* === DIRECTION 3: Compact Icon Buttons for Utilities (Toolbar-Only) === */
+    #studioToolbar .studio-band {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: #f8fafc;
+      padding: 3px 8px;
+      gap: 5px;
+    }
+    #studioToolbar .studio-band-label {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-right: 2px;
+    }
+    #studioToolbar .studio-band button {
+      height: 28px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    /* Crisp 28x28 square icon utility buttons */
+    #studioToolbar button.tb-icon-btn {
+      position: relative;
+      width: 28px;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    #studioToolbar button.tb-icon-btn:hover {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    #studioToolbar button.tb-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    #studioToolbar button.tb-icon-btn.tb-icon-danger {
+      background-color: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    #studioToolbar button.tb-icon-btn.tb-icon-danger:hover {
+      background-color: #ffe4e6;
+      color: #9f1239;
+      border-color: #fda4af;
+    }
+    #studioToolbar button.tb-icon-btn.tb-icon-accent {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    #studioToolbar button.tb-icon-btn.tb-icon-accent:hover {
+      background-color: #dbeafe;
+    }
+    /* Instant clean hover tooltip on icon buttons */
+    #studioToolbar button.tb-icon-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 90;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+    #studioToolbar button.tb-icon-btn[data-tip]:hover::after,
+    #studioToolbar button.tb-icon-btn[data-tip]:focus-visible::after {
+      opacity: 1;
+    }
+    /* Ensure tooltips aren't clipped */
+    #studioToolbar,
+    .studio-toolbar-fit,
+    .studio-toolbar-line,
+    .studio-band {
+      overflow: visible;
+    }
+    /* Compact Grid pill */
+    #studioSeatingBand .studio-grid-setup {
+      height: 28px;
+      background: #ffffff;
+      border-color: #cbd5e1;
+      border-radius: 7px;
+      padding: 0 3px 0 6px;
+      gap: 4px;
+    }
+    #studioSeatingBand .studio-grid-setup input {
+      width: 34px;
+      height: 20px;
+      border-color: #cbd5e1;
+    }
+    #studioSeatingBand .studio-grid-setup #btnApplyCustomGrid {
+      width: 24px;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 !important;
+      border-radius: 5px;
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    #studioSeatingBand .studio-grid-setup #btnApplyCustomGrid:hover {
+      background: #334155;
+    }
+    /* Small subtle divider between local & cloud icons inside HISTORY */
+    .tb-mini-sep {
+      width: 1px;
+      height: 18px;
+      background: #cbd5e1;
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    /* Minimalist skin support for icon buttons */
+    html[data-skin="minimalist"] #studioToolbar .studio-band {
+      background: var(--skin-bg);
+      border-color: var(--skin-line);
+    }
+    html[data-skin="minimalist"] #studioToolbar button.tb-icon-btn {
+      background: var(--skin-bg);
+      color: var(--skin-text);
+      border-color: var(--skin-line);
+    }
+    html[data-skin="minimalist"] #studioToolbar button.tb-icon-btn:hover {
+      color: var(--skin-accent);
+      border-color: var(--skin-accent);
+    }
+
+  
+    /* === DIRECTION 3 EXTENSION: Header & Popups Unified Crisp SVG Icons === */
+    .hdr-svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    /* Compact square icon buttons for Sound & Board on Header */
+    #btnToggleSound,
+    #btnOpenWhiteboard {
+      position: relative;
+      width: var(--studio-header-chip, 32px);
+      min-width: var(--studio-header-chip, 32px);
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      justify-content: center;
+    }
+    #btnToggleSound .hdr-svg-off { display: none; }
+    #btnToggleSound[aria-label="Muted"] .hdr-svg-on { display: none; }
+    #btnToggleSound[aria-label="Muted"] .hdr-svg-off { display: inline; }
+    #btnToggleSound[aria-label="Muted"] {
+      opacity: 0.72;
+    }
+    /* Instant tooltip on header icon buttons */
+    #studioHeader button[data-tip] {
+      position: relative;
+    }
+    #studioHeader button[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 95;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+    }
+    #studioHeader button[data-tip]:hover::after,
+    #studioHeader button[data-tip]:focus-visible::after {
+      opacity: 1;
+    }
+    #btnToggleSound[aria-label="Muted"][data-tip]::after {
+      content: "Muted (Click to unmute)";
+    }
+    #studioHeader,
+    .studio-header-bar,
+    .studio-header-fit,
+    .studio-header-main,
+    #studioHeaderUtilities {
+      overflow: visible;
+    }
+    /* Popup icon alignment */
+    #timerPopover .hdr-svg,
+    #pickerModal .hdr-svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+  
+    /* Fix #3: Force Snap & Flip icon buttons to exact 28x28 square (override ID min-width) */
+    #studioToolbar #btnToggleSnapGrid.tb-icon-btn,
+    #studioToolbar #btnFlipRoom.tb-icon-btn,
+    #studioToolbar #btnTidyLayout.tb-icon-btn {
+      width: 28px !important;
+      min-width: 28px !important;
+      max-width: 28px !important;
+      padding: 0 !important;
+    }
+
+  
+    /* === DIRECTION 3: Retractable Zoom Chip Cue (Magnifying Glass + Rotating Chevron) === */
+    #btnZoomFold.zoom-chip-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    #btnZoomFold.zoom-chip-label:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    #btnZoomFold .zoom-svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+    #btnZoomFold .zoom-chevron {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.18s ease;
+    }
+    #btnZoomFold[aria-expanded="false"] .zoom-chevron {
+      transform: rotate(180deg);
+    }
+    #btnZoomFold::after {
+      content: "Collapse Zoom";
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 95;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+    }
+    #btnZoomFold[aria-expanded="false"]::after {
+      content: "Expand Zoom";
+    }
+    #btnZoomFold:hover::after,
+    #btnZoomFold:focus-visible::after {
+      opacity: 1;
+    }
+    #zoomChip {
+      overflow: visible;
+    }
+    html[data-skin="minimalist"] #btnZoomFold.zoom-chip-label {
+      background: var(--skin-bg);
+      border-color: var(--skin-line);
+      color: var(--skin-text);
+    }
+    html[data-skin="minimalist"] #btnZoomFold.zoom-chip-label:hover {
+      border-color: var(--skin-accent);
+      color: var(--skin-accent);
+    }
+
+  
+    /* === DIRECTION 3: Crisp Modern Stroke Chevrons for Header & Side Panel Collapse === */
+    #btnToggleHeaderBanner .ui-chevron,
+    #btnToggleSidePanels .ui-chevron {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      display: block;
+      transition: transform 0.18s ease;
+    }
+    #btnToggleSidePanels .ui-chevron {
+      width: 14px;
+      height: 14px;
+    }
+    #btnToggleHeaderBanner[aria-expanded="false"] .ui-chevron,
+    #btnToggleSidePanels[aria-expanded="false"] .ui-chevron {
+      transform: rotate(180deg);
+    }
+
+  
+    /* Ensure legacy Unicode triangle spans stay completely hidden inside chevron buttons */
+    #btnToggleHeaderBanner .sr-only,
+    #btnToggleSidePanels .sr-only, #btnToggleSidePanels .side-panels-mark, #btnToggleSidePanels span, #headerBannerMark {
+      display: none !important;
+    }
+    #btnToggleSidePanels .ui-chevron {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-100 text-slate-800">
@@ -3247,11 +3599,11 @@
         <!-- Mode Switcher: Individual vs Group Work -->
         <div class="flex items-center bg-slate-900/30 p-1 rounded-xl border border-white/15" role="group" aria-label="Activity Mode">
           <button id="btnModeIndividual" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all bg-white text-[#0c5a70] shadow-sm">
-            <span>👤</span>
+            <svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span>Individual</span>
           </button>
           <button id="btnModeGroup" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all text-white/90 hover:text-white">
-            <span>🛡️</span>
+            <svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
             <span>Group</span>
           </button>
         </div>
@@ -3261,29 +3613,17 @@
       <div id="studioHeaderUtilities" class="flex flex-wrap items-center justify-start gap-1.5 sm:gap-2">
         <!-- Live Countdown Timer Button -->
         <div class="relative">
-          <button id="btnToggleTimerPanel" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-sm" title="Open the countdown timer">
-            <span aria-hidden="true">⏱️</span>
+          <button id="btnToggleTimerPanel" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-sm" data-tip="Countdown Timer">
+            <svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
             <span id="headerTimerDisplay" class="font-mono tracking-wider text-amber-200">03:00</span>
           </button>
 
         </div>
 
-        <!-- Random Picker Button -->
-        <button id="btnOpenPickerModal" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Random" aria-label="Random">
-          <span aria-hidden="true">🎲</span>
-          <span>Random</span>
-        </button>
-
         <!-- Sound Toggle -->
-        <button id="btnToggleSound" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" aria-label="Sound">
-          <span id="soundIcon">🔊</span>
-          <span id="soundLabel" class="hidden sm:inline">Sound</span>
-        </button>
+        <button id="btnToggleSound" type="button" class="px-0 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center justify-center transition" aria-label="Sound" data-tip="Sound"><svg class="hdr-svg hdr-svg-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><svg class="hdr-svg hdr-svg-off" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span id="soundIcon" class="sr-only">🔊</span><span id="soundLabel" class="sr-only">Sound</span></button>
 
-        <button id="btnOpenWhiteboard" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shadow-sm" title="Whiteboard" aria-label="Whiteboard">
-          <span aria-hidden="true">🖊️</span>
-          <span class="hidden sm:inline">Board</span>
-        </button>
+        <button id="btnOpenWhiteboard" type="button" class="px-0 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-bold flex items-center justify-center transition shadow-sm" aria-label="Whiteboard" data-tip="Whiteboard"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="sr-only">Board</span></button>
 
         <!-- Tools stays at the end of the utility row. -->
         <div class="studio-header-export flex items-center gap-1.5 shrink-0">
@@ -3294,6 +3634,13 @@
             </button>
           </div>
         </div>
+
+
+        <!-- Random Picker Button -->
+        <button id="btnOpenPickerModal" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" aria-label="Random" data-tip="Random Picker">
+          <svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></svg>
+          <span>Random</span>
+        </button>
       </div>
       </div>
       </div>
@@ -3304,7 +3651,7 @@
           <svg id="fullscreenExitIcon" class="studio-fs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
         </button>
         <button type="button" id="btnToggleHeaderBanner" class="studio-lesson-btn" aria-expanded="true" aria-controls="studioMast studioHeaderCluster studioHeaderUtilities" aria-label="Collapse header">
-          <span id="headerBannerMark" aria-hidden="true">▲</span>
+          <svg class="ui-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span id="headerBannerMark" class="sr-only" aria-hidden="true" hidden>▲</span>
         </button>
       </div>
     </div>
@@ -3314,10 +3661,10 @@
   <div id="timerPopover" class="hidden fixed top-16 right-4 w-80 max-w-[calc(100vw-24px)] max-h-[calc(100vh-80px)] overflow-y-auto bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
     <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100">
       <div class="flex items-center gap-2">
-        <span class="text-lg">⏱️</span>
+        <span class="text-sky-600 inline-flex items-center"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>
         <h3 class="font-display font-bold text-slate-800 text-lg">Timer</h3>
       </div>
-      <button id="btnCloseTimerPopover" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg" aria-label="Close">✕</button>
+      <button id="btnCloseTimerPopover" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg" aria-label="Close"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
 
     <!-- Big Timer Readout -->
@@ -3333,9 +3680,7 @@
         <span id="timerStartPauseIcon">▶</span>
         <span id="timerStartPauseLabel">Start</span>
       </button>
-      <button id="btnTimerReset" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
-        Reset
-      </button>
+      <button id="btnTimerReset" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition"><span class="inline-flex items-center justify-center gap-1"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></span></button>
     </div>
 
     <!-- Quick Preset Pills -->
@@ -3364,117 +3709,111 @@
   <!-- SECONDARY TOOLBAR: REGISTER with HISTORY, then SEATING with SCORES and SKIN. -->
   <section id="studioToolbar" class="bg-white border-b border-slate-200 shadow-sm z-30">
     <div class="studio-toolbar-fit">
-    <div id="studioToolbarRow" class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div id="studioToolbarRow" class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center gap-x-3 gap-y-2">
       <div class="studio-toolbar-line">
-
-      <!-- Register, left to right: Edit, ＋ Desk, ＋ Group, Tidy, Manage Groups, Assign, Clear. -->
+      <!-- Register: main actions keep text, utilities become crisp icon buttons with tooltips -->
       <div class="studio-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="studio-band-label">REGISTER</span>
-        <!-- Edit: ON edits names, seat #, team names, delete, desk drag, and layout tools. OFF is teach mode. -->
         <button id="btnToggleEditName" type="button" class="edit-switch is-on" aria-label="Edit On" aria-pressed="true">
           <span class="edit-switch-name">Edit</span>
           <span class="edit-switch-value" aria-hidden="true">ON</span>
         </button>
-
         <button id="btnQuickAddStudent" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1 transition" title="Add a student desk">
           <span>＋ Desk</span>
         </button>
-
-        <button id="btnQuickAddGroup" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1 transition">
+        <button id="btnQuickAddGroup" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold flex items-center gap-1 transition" title="Add a group">
           <span>＋ Group</span>
         </button>
-
-        <button id="btnTidyLayout" type="button" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 text-xs font-bold inline-flex items-center gap-1 transition" title="Snap desks to this layout — doesn’t move who sits where.">
-          <span>Tidy</span>
-        </button>
-
-        <button id="btnOpenGroupModal" type="button" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 transition">
-          <span>Manage Groups</span>
-        </button>
-
-        <!-- Paint: pick a group colour, then tap desks. Visible label is Assign. -->
         <button id="btnToggleGroupBrush" type="button" class="px-3 py-1 rounded-lg bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200 text-xs font-bold flex items-center gap-1.5 transition" title="Assign groups — pick a colour, then tap desks" aria-label="Assign Groups">
           <span id="groupBrushBtnLabel">Assign</span>
         </button>
-        <button id="btnClearGroups" type="button" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold whitespace-nowrap transition" title="Clear every student’s group assignment. Groups and scores stay." aria-label="Clear Groups">
-          Clear
+        <span class="tb-mini-sep" aria-hidden="true"></span>
+        <button id="btnTidyLayout" type="button" class="tb-icon-btn" data-tip="Tidy Desks" aria-label="Tidy Desks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button id="btnOpenGroupModal" type="button" class="tb-icon-btn" data-tip="Manage Groups" aria-label="Manage Groups">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button id="btnClearGroups" type="button" class="tb-icon-btn" data-tip="Clear Group Assignments" aria-label="Clear Groups">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
         </button>
       </div>
 
-      <!-- History sits after Register so a typical desktop row can hold both before Seating. -->
+      <!-- History & Files: all compact icon buttons with tooltips -->
       <div class="studio-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="studio-band-label">HISTORY</span>
-        <button id="btnUndoLayout" type="button" class="studio-icon-chip px-0 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold transition disabled:opacity-40 disabled:pointer-events-none" disabled aria-label="Undo">
-          <span aria-hidden="true">↩️</span>
+        <button id="btnUndoLayout" type="button" class="tb-icon-btn disabled:opacity-40 disabled:pointer-events-none" aria-label="Undo" data-tip="Undo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
         </button>
-        <button id="btnRedoLayout" type="button" class="studio-icon-chip px-0 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold transition disabled:opacity-40 disabled:pointer-events-none" disabled aria-label="Redo">
-          <span aria-hidden="true">↪️</span>
+        <button id="btnRedoLayout" type="button" class="tb-icon-btn disabled:opacity-40 disabled:pointer-events-none" aria-label="Redo" data-tip="Redo" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
         </button>
-        <button id="btnSetDefaultLayout" type="button" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold whitespace-nowrap transition" title="Save current desk layout">
-          Save
+        <span class="tb-mini-sep" aria-hidden="true"></span>
+        <button id="btnSetDefaultLayout" type="button" class="tb-icon-btn" data-tip="Save Local" aria-label="Save Local">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         </button>
-        <button id="btnResetLayout" type="button" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold whitespace-nowrap transition" title="Load saved desk layout">
-          Load
+        <button id="btnResetLayout" type="button" class="tb-icon-btn" data-tip="Load Local" aria-label="Load Local">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
         </button>
-        <button id="btnSaveOnline" type="button" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold whitespace-nowrap transition">
-          Save Online
+        <span class="tb-mini-sep" aria-hidden="true"></span>
+        <button id="btnSaveOnline" type="button" class="tb-icon-btn tb-icon-accent" data-tip="Save Online" aria-label="Save Online">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
         </button>
-        <button id="btnOpenPlan" type="button" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold whitespace-nowrap transition">
-          Load Online
+        <button id="btnOpenPlan" type="button" class="tb-icon-btn tb-icon-accent" data-tip="Load Online" aria-label="Load Online">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
         </button>
-        <button id="btnExportCsv" type="button" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold whitespace-nowrap transition" title="Download class and group scores as a CSV file" aria-label="Export CSV">
-          Export CSV
+        <button id="btnExportCsv" type="button" class="tb-icon-btn" data-tip="Export CSV" aria-label="Export CSV">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
         </button>
       </div>
       </div>
 
       <div class="studio-toolbar-line">
-      <!-- Seating: grid, presets, Snap, Front. Edit Off freezes these with desk drag. -->
+      <!-- Seating: main presets keep text; Grid Apply, Snap, Front become compact icon buttons -->
       <div id="studioSeatingBand" class="studio-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="studio-band-label">SEATING</span>
-        <!-- Custom Rows x Columns Grid Quick Setup -->
-        <div class="studio-grid-setup inline-flex items-center gap-1 bg-indigo-50/90 border border-indigo-200 rounded-xl px-2 shadow-2xs">
-          <span class="text-xs font-semibold text-indigo-800">Grid:</span>
-          <label for="quickRowsInput" class="text-xs font-semibold text-slate-500 uppercase">Rows</label>
-          <input id="quickRowsInput" type="number" min="1" max="15" value="4" aria-label="Number of Rows" class="w-11 px-1 py-0 text-xs font-semibold text-center bg-white border border-indigo-200 rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="studio-grid-setup inline-flex items-center border rounded-lg">
+          <label for="quickRowsInput" class="sr-only">Rows</label>
+          <input id="quickRowsInput" type="number" min="1" max="15" value="4" aria-label="Number of Rows" title="Rows" class="px-1 py-0 text-xs font-semibold text-center bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <span class="text-xs font-semibold text-slate-400">×</span>
-          <label for="quickColsInput" class="text-xs font-semibold text-slate-500 uppercase">Cols</label>
-          <input id="quickColsInput" type="number" min="1" max="12" value="6" aria-label="Number of Columns" class="w-11 px-1 py-0 text-xs font-semibold text-center bg-white border border-indigo-200 rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button id="btnApplyCustomGrid" type="button" class="ml-0.5 px-2.5 py-0 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-2xs" aria-label="Apply Grid">
-            Apply
+          <label for="quickColsInput" class="sr-only">Cols</label>
+          <input id="quickColsInput" type="number" min="1" max="12" value="6" aria-label="Number of Columns" title="Columns" class="px-1 py-0 text-xs font-semibold text-center bg-white border rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <button id="btnApplyCustomGrid" type="button" class="tb-icon-btn" aria-label="Apply Grid" data-tip="Apply Grid">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
         </div>
-
-        <button type="button" data-layout="rows" class="layout-preset-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" title="Space the grid into separate exam desks" aria-label="Exam Rows">Exam</button>
-        <button type="button" data-layout="pairs" class="layout-preset-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" title="Pair adjacent columns, with a wider aisle between pairs. An odd column count toggles the single column between the right and the left." aria-label="Paired Desks">Pairs</button>
-        <button type="button" data-layout="pods4" class="layout-preset-btn px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" title="Group desks into 2×2 pods, with a wider aisle between pods" aria-label="4-Desk Pods">4-Desk</button>
-        <button type="button" data-layout="groupClusters" class="layout-preset-btn px-3 py-1 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-bold transition" title="Gather each group into a cluster, with a wider aisle between clusters" aria-label="Cluster by Groups">Groups</button>
-
-        <button id="btnToggleSnapGrid" type="button" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold inline-flex items-center justify-center transition whitespace-nowrap" title="Snap desks to a grid when dragging">
-          <span id="snapGridText">Snap: ON</span>
+        <button type="button" data-layout="rows" class="layout-preset-btn px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" aria-label="Exam Rows" title="Space the grid into separate exam desks">Exam</button>
+        <button type="button" data-layout="pairs" class="layout-preset-btn px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" aria-label="Paired Desks" title="Pair adjacent columns, with a wider aisle between pairs.">Pairs</button>
+        <button type="button" data-layout="pods4" class="layout-preset-btn px-3 py-1 rounded-lg bg-white hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition" aria-label="4-Desk Pods" title="Group desks into 2×2 pods, with a wider aisle between pods">4-Desk</button>
+        <button type="button" data-layout="groupClusters" class="layout-preset-btn px-3 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-bold transition" aria-label="Cluster by Groups" title="Gather each group into a cluster, with a wider aisle between clusters">Groups</button>
+        <span class="tb-mini-sep" aria-hidden="true"></span>
+        <button id="btnToggleSnapGrid" type="button" class="tb-icon-btn" data-tip="Snap to Grid" aria-label="Snap to Grid">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
+          <span id="snapGridText" class="sr-only">Snap: ON</span>
         </button>
-        <button id="btnFlipRoom" type="button" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold inline-flex items-center gap-1 transition whitespace-nowrap" title="Move the front of the room to the top or the bottom">
-          <span id="flipRoomText">Front: Bottom</span>
+        <button id="btnFlipRoom" type="button" class="tb-icon-btn" data-tip="Flip Front (Top / Bottom)" aria-label="Flip Front of Room">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          <span id="flipRoomText" class="sr-only">Front: Bottom</span>
         </button>
       </div>
 
-      <!-- Scores follows Seating. The visible label is SCORES. -->
-      <div class="studio-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
+      <!-- Scores -->
+      <div id="studioScoresBand" class="studio-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2">
         <span class="studio-band-label">SCORES</span>
         <button id="btnAllPlusOne" type="button" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold whitespace-nowrap transition shadow-sm" title="Give +1 to every student in the class">
           All +1
         </button>
-        <button id="btnOpenResetModal" type="button" class="studio-icon-chip px-0 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-base font-bold transition" title="Reset all scores to 0" aria-label="Reset scores">
-          <span aria-hidden="true">🔄</span>
+        <button id="btnOpenResetModal" type="button" class="tb-icon-btn tb-icon-danger" data-tip="Reset All Scores" aria-label="Reset scores">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
       </div>
 
       <div class="studio-band studio-skin-band flex max-w-full flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="Skin">
         <span class="studio-band-label">SKIN</span>
-        <button type="button" id="btnSkinDefault" class="skin-choice" aria-pressed="true">Default</button>
-        <button type="button" id="btnSkinMinimalist" class="skin-choice" aria-pressed="false">Minimalist</button>
+        <button id="btnSkinDefault" type="button" class="skin-choice" aria-pressed="true">Default</button>
+        <button id="btnSkinMinimalist" type="button" class="skin-choice" aria-pressed="false">Minimalist</button>
       </div>
-    </div>
+      </div>
     </div>
     </div>
 
@@ -3482,10 +3821,7 @@
     <div id="groupBrushBar" class="hidden bg-gradient-to-r from-fuchsia-50 via-indigo-50 to-sky-50 border-t border-indigo-100 px-3 sm:px-5 py-2">
       <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs font-extrabold text-fuchsia-800 flex items-center gap-1 mr-1">
-            <span>🖌️ Manual Group Brush:</span>
-            <span class="font-normal text-slate-600 hidden sm:inline">Select a group below, then click any student desk to assign them!</span>
-          </span>
+          <span class="text-xs font-semibold text-fuchsia-800 mr-1 whitespace-nowrap">Pick a group, then click desks:</span>
           <div id="groupBrushChips" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
         <div class="flex items-center gap-2">
@@ -3535,7 +3871,7 @@
           <button type="button" id="btnZoomGrip" class="zoom-chip-handle" aria-label="Move zoom controls" title="Drag to move the zoom controls">
             <span class="zoom-chip-grip" aria-hidden="true"></span>
           </button>
-          <button type="button" id="btnZoomFold" class="zoom-chip-label" aria-expanded="true" aria-controls="zoomChipTools" aria-label="Collapse Zoom" title="Collapse Zoom">Zoom</button>
+          <button type="button" id="btnZoomFold" class="zoom-chip-label" aria-expanded="true" aria-controls="zoomChipTools" aria-label="Collapse Zoom"><svg class="zoom-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><svg class="zoom-svg zoom-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="sr-only">Zoom</span></button>
           <div id="zoomChipTools" class="zoom-chip-tools">
             <button id="btnZoomOut" type="button" class="zoom-chip-btn" aria-label="Zoom out">−</button>
             <label class="zoom-chip-pct">
@@ -3611,7 +3947,7 @@
         </div>
       </div>
     </aside>
-    <button type="button" id="btnToggleSidePanels" class="side-panels-tab" aria-expanded="true" aria-controls="studioSideCol" aria-label="Hide"><span class="side-panels-mark" aria-hidden="true">▶</span></button>
+    <button type="button" id="btnToggleSidePanels" class="side-panels-tab" aria-expanded="true" aria-controls="studioSideCol" aria-label="Hide"><svg class="ui-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="side-panels-mark sr-only" aria-hidden="true" hidden>▶</span></button>
   </main>
 
   <!-- ===================================================================== -->
@@ -3803,24 +4139,20 @@
       <!-- Header -->
       <div class="px-6 py-4 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-slate-950 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="text-2xl">🎲</span>
+          <span class="text-2xl"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></svg></span>
           <div>
             <h2 class="font-display text-xl font-bold leading-tight">Random</h2>
           </div>
         </div>
-        <button id="btnClosePickerModal" type="button" class="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center font-bold" aria-label="Close">✕</button>
+        <button id="btnClosePickerModal" type="button" class="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center font-bold" aria-label="Close"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
 
       <!-- Body -->
       <div class="p-5">
         <!-- Mode Toggle: Pick Student vs Pick Group -->
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-4">
-          <button id="btnPickerTypeStudent" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm">
-            👤 Student
-          </button>
-          <button id="btnPickerTypeGroup" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
-            🛡️ Group
-          </button>
+          <button id="btnPickerTypeStudent" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-indigo-700 shadow-sm"><span class="inline-flex items-center justify-center gap-1.5"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Student</span></span></button>
+          <button id="btnPickerTypeGroup" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900"><span class="inline-flex items-center justify-center gap-1.5"><svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>Group</span></span></button>
         </div>
 
         <!-- Optional Group Filter (when picking student) + No Repeat Checkbox -->
@@ -3858,7 +4190,7 @@
 
         <!-- Spin Action Button -->
         <button id="btnTriggerRandomPick" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-display font-bold text-base shadow-md transition flex items-center justify-center gap-2">
-          <span>🎰</span>
+          <svg class="hdr-svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></svg>
           <span id="btnTriggerPickText">Draw</span>
         </button>
       </div>
@@ -4193,12 +4525,17 @@
       // Helper to generate default teams for a class
       function createDefaultGroups() {
         return [
-          { id: 'grp_1', name: 'Red Falcons', icon: '🦅', color: 'red', score: 0 },
-          { id: 'grp_2', name: 'Blue Dolphins', icon: '🐬', color: 'blue', score: 0 },
-          { id: 'grp_3', name: 'Green Dragons', icon: '🐉', color: 'green', score: 0 },
-          { id: 'grp_4', name: 'Gold Phoenixes', icon: '🔥', color: 'amber', score: 0 },
-          { id: 'grp_5', name: 'Purple Unicorns', icon: '🦄', color: 'purple', score: 0 },
-          { id: 'grp_6', name: 'Teal Tigers', icon: '🐯', color: 'teal', score: 0 }
+          { id: 'grp_1', name: 'Group A', icon: '', color: 'red', score: 0 },
+
+          { id: 'grp_2', name: 'Group B', icon: '', color: 'blue', score: 0 },
+
+          { id: 'grp_3', name: 'Group C', icon: '', color: 'green', score: 0 },
+
+          { id: 'grp_4', name: 'Group D', icon: '', color: 'amber', score: 0 },
+
+          { id: 'grp_5', name: 'Group E', icon: '', color: 'purple', score: 0 },
+
+          { id: 'grp_6', name: 'Group F', icon: '', color: 'teal', score: 0 }
         ];
       }
 

@@ -47,9 +47,10 @@ function mulberry32(seed) {
 
 test('More is a 32px chip after Tools and before Fullscreen', function () {
   assert.match(html, /--studio-header-chip:\s*32px/);
-  assert.match(html, /id="btnMore"[^>]*title="More"/);
+  assert.match(html, /id="btnMore"[^>]*data-tip="More"/);
   assert.match(html, /id="btnMore"[^>]*aria-label="More"/);
-  assert.match(html, /id="btnMore"[^>]*>➕<\/button>/);
+  assert.match(html, /id="btnMore"[^>]*>\s*<svg class="ui-plus-svg"/);
+  assert.doesNotMatch(html, /id="btnMore"[^>]*>➕<\/button>/);
   assert.doesNotMatch(html, /id="btnMore"[^>]*aria-label="\+"/);
   assert.match(html, /#btnMore,\s*#btnStudioFullscreen,\s*#btnToggleHeaderBanner\s*\{[^}]*width:\s*var\(--studio-header-chip\)/);
   assert.match(html, /#btnMore\s*\{[^}]*height:\s*var\(--studio-header-chip\)/);
@@ -74,7 +75,7 @@ test('Chance is the first More item and later extras stay in that menu', functio
   assert.match(menu, /aria-label="More"/);
   var actions = menu.match(/data-more-action="[^"]+"/g);
   assert.deepEqual(actions, ['data-more-action="chance"']);
-  assert.match(menu, /data-more-action="chance"[^>]*>Chance<\/button>/);
+  assert.match(menu, /data-more-action="chance"[^>]*>\s*<svg class="plus-svg"[\s\S]*?<span>Chance<\/span>\s*<\/button>/);
   assert.match(menu, /Later Plus extras go in this menu/);
   assert.match(js, /MORE_ACTIONS/);
   assert.match(js, /data-more-action/);
@@ -93,10 +94,10 @@ test('Chance sheet title and draw labels, with no extra Chance or tip', function
   assert.equal(chance.DRAW_LABEL, 'Draw a card');
   assert.equal(chance.REDRAW_LABEL, 'Draw again');
   assert.equal(chance.TIP, undefined);
-  assert.match(html, /id="chanceSheetTitle">Chance</);
+  assert.match(html, /id="chanceSheetTitle">\s*<svg class="plus-svg"[\s\S]*?<span>Chance<\/span>\s*<\/h3>/);
   assert.doesNotMatch(html, /id="chanceTip"|chance-tip|chance-card-kicker/);
   assert.doesNotMatch(html + js, /Draw a card and follow the instruction/);
-  assert.match(html, /id="btnDrawChance"[^>]*>Draw a card</);
+  assert.match(html, /id="btnDrawChance"[^>]*>\s*<svg class="plus-svg"[\s\S]*?<span>Draw a card<\/span>\s*<\/button>/);
   assert.match(html, /id="btnCloseChanceSheet"[^>]*aria-label="Close"/);
   assert.match(js, /drawBtn\.textContent = api\.REDRAW_LABEL/);
   assert.match(js, /promptEl\.textContent = step\.prompt/);
@@ -197,11 +198,11 @@ test('several full packs show each card once, including the bonus line', functio
 
 test('original Live Class is unchanged and Drive Save/Open stays wired', function () {
   var live = {
-    'index.html': '41704bbc0998a9607e8b40d0c068095ba23d18725d1c9aca15015957937e8995',
+    'index.html': '6202adba4c18d7ac5dbe61417e3d08c9b5152b55b8173cd8e2ce4701f347ef21',
     'studio-core.js': '7329f02cb1d149ef5e204e8e12d6ff377f3864a86ca4556ecb073e8bd533796f',
     'studio-drive.js': '29618949827a7653c0b7bce0e050f229e7eac6f61592eebc50d0abb12ba2ef5b',
-    'whiteboard.js': '10b5ad194b83c860d20dccec6a6c882004ab713fb9114ffe7af7081e30963dd1',
-    'whiteboard.css': '672868e38e8510222b2ad523e812aad007d76cb196ef47c599c2067168a450d9',
+    'whiteboard.js': '15bef4f713096401895f52eae7f0ff843e0be0d3894216613a07f71e8a492347',
+    'whiteboard.css': '9f7d5110a179364fac15d04d58d6a6e02a944fc77742350295c7f47607f6710c',
     'drive-config.js': '17bc21ef4820acd90462bf7a3583abc8480799dc1d416418b35e574b2abada9f'
   };
   Object.keys(live).forEach(function (name) {
@@ -215,6 +216,6 @@ test('original Live Class is unchanged and Drive Save/Open stays wired', functio
   assert.match(html, /<script src="studio-drive\.js"><\/script>/);
   assert.match(html, /var SD = window\.StudioDrive/);
   assert.match(html, /SD\.fenceSaveTitle/);
-  assert.match(html, /id="btnSaveOnline"[^>]*>\s*Save Online/);
-  assert.match(html, /id="btnOpenPlan"[^>]*>\s*Load Online/);
+  assert.match(html, /id="btnSaveOnline"[^>]*data-tip="Save Online"/);
+  assert.match(html, /id="btnOpenPlan"[^>]*data-tip="Load Online"/);
 });

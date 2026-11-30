@@ -144,7 +144,8 @@ function walkCssRules(css, fn) {
 
 test('Default and Minimalist never inherit Spark fire, burst, or tiers', function () {
   var coreCss = html.slice(html.indexOf('<style>'), html.lastIndexOf('</style>'));
-  assert.doesNotMatch(coreCss, /score-burst|spark-tier|spark-fire|sparkBurst|sparkRing|emberPulse|data-skin="spark"/);
+  assert.doesNotMatch(coreCss, /score-burst|spark-tier|spark-fire|sparkBurst|sparkRing|emberPulse/);
+  assert.match(coreCss, /html\[data-skin="spark"\] #studioToolbar button\.tb-icon-btn/);
   var css = sparkCss;
   var sawBurst = false;
   var sawBurstShown = false;
@@ -243,17 +244,24 @@ test('Spark On fire is one continuous burn, and the mast mesh loops without a cu
 
 test('Tidy, Assign, Clear, Group, and Snap chrome stay on the Default master', function () {
   assert.match(html, /id="btnQuickAddGroup"[\s\S]*id="btnTidyLayout"[\s\S]*id="btnOpenGroupModal"/);
-  assert.match(html, /id="btnTidyLayout"[^>]*title="Snap desks to this layout — doesn’t move who sits where\."/);
-  assert.match(html, /id="btnTidyLayout"[^>]*class="[^"]*px-2\.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 text-xs font-bold inline-flex items-center gap-1/);
-  assert.match(html, /id="btnTidyLayout"[^>]*>\s*<span>Tidy<\/span>\s*<\/button>/);
+  assert.match(html, /id="btnTidyLayout"[^>]*class="[^"]*tb-icon-btn/);
+  assert.match(html, /id="btnTidyLayout"[^>]*data-tip="Tidy Desks"/);
+  assert.match(html, /id="btnTidyLayout"[^>]*aria-label="Tidy Desks"/);
+  assert.match(html, /id="btnTidyLayout"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/button>/);
   assert.doesNotMatch(html, /id="btnTidyLayout"[\s\S]{0,220}📐/);
-  assert.match(html, /id="btnOpenGroupModal"[^>]*>\s*<span>Manage Groups<\/span>\s*<\/button>/);
+  assert.match(html, /id="btnOpenGroupModal"[^>]*class="[^"]*tb-icon-btn/);
+  assert.match(html, /id="btnOpenGroupModal"[^>]*data-tip="Manage Groups"/);
+  assert.match(html, /id="btnOpenGroupModal"[^>]*aria-label="Manage Groups"/);
+  assert.match(html, /id="btnOpenGroupModal"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/button>/);
   assert.doesNotMatch(html, /id="btnOpenGroupModal"[\s\S]{0,220}🛡️/);
   assert.match(html, /#btnTidyLayout \{\s*background-color: #e0f2fe;\s*color: #0369a1;\s*border: 1px solid #7dd3fc;/);
   assert.match(html, /aria-label="Assign Groups">\s*<span id="groupBrushBtnLabel">Assign<\/span>/);
   assert.doesNotMatch(html, /id="btnToggleGroupBrush"[\s\S]{0,400}🎨/);
-  assert.match(html, /id="btnClearGroups"[^>]*aria-label="Clear Groups">\s*Clear\s*<\/button>/);
-  assert.match(html, /aria-label="Cluster by Groups">Groups<\/button>/);
+  assert.match(html, /id="btnClearGroups"[^>]*class="[^"]*tb-icon-btn/);
+  assert.match(html, /id="btnClearGroups"[^>]*data-tip="Clear Group Assignments"/);
+  assert.match(html, /id="btnClearGroups"[^>]*aria-label="Clear Groups"/);
+  assert.match(html, /id="btnClearGroups"[^>]*>\s*<svg[\s\S]*?<\/svg>\s*<\/button>/);
+  assert.match(html, /aria-label="Cluster by Groups"[^>]*>Groups<\/button>/);
   assert.doesNotMatch(html, /id="btnToggleSnapGrid"[\s\S]{0,280}📏/);
   assert.doesNotMatch(html, /data-layout="groupClusters"[\s\S]{0,280}🧲/);
   assert.match(html, /id="studioToolbarRow"[^>]*flex flex-wrap/);
