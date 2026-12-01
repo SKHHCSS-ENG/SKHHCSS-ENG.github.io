@@ -27,8 +27,8 @@
  * to that sha.
  */
 (function () {
-  var sha = "ec139f1";
-  var date = "24 Nov 2026";
+  var sha = "92d32c3";
+  var date = "1 Dec 2026";
   var label = sha + " \u00b7 " + date;
 
   window.SITE_VERSION = {
