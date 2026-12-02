@@ -1,4 +1,4 @@
-/* HCS Live Class + assistant. Cache stamp: 20261110e.
+/* HCS Live Class + assistant. Cache stamp: 20261202a.
    The ball uses the shared Eng api-mesh wash
    (teal, 122°, 5s). Tokens are copied
    here so this page does not load ask.css. The open strip and reply use
@@ -17,11 +17,11 @@
   --api-mesh-ink: #f4f0e8;
   --api-mesh-image: linear-gradient(
     122deg,
-    #1a6f8c 0%,
-    #0a4f63 24%,
-    #073646 50%,
-    #0a4f63 76%,
-    #186887 100%
+    #218cb0 0%,
+    #0e6f8b 24%,
+    #0b566f 50%,
+    #0e6f8b 76%,
+    #2089b2 100%
   );
   --ball-size: 44px;
   --strip-max: 220px;
@@ -92,7 +92,7 @@
   flex: 0 0 auto;
   padding: 0;
   color: var(--api-mesh-ink);
-  background-color: #073646;
+  background-color: #0b566f;
   background-image: var(--api-mesh-image);
   background-repeat: no-repeat;
   background-size: 300% 300%;
@@ -251,7 +251,7 @@
 }
 
 .plus-float .mode-chip.is-selected {
-  background-color: #073646;
+  background-color: #0b566f;
   background-image: var(--api-mesh-image);
   background-repeat: no-repeat;
   background-size: 300% 300%;
