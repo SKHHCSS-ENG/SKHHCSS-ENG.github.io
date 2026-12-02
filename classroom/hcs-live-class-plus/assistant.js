@@ -5,7 +5,7 @@
  * The ball keeps the viewport spot from the last drag (or the default
  * corner). Opening the strip does not move that circle: the Mesh mist
  * panel sits beside it and flips to the side, then up or down, that fits.
- * Under the text box, Ask, Dict, Command, and Import share one row.
+ * Under the text box, Ask, Dict, Command, Import, and Image share one row.
  * Dict posts { text, mode: "gloss" } and does not send or store Ask history.
  * A Dict card is five lines, in order: the word, the Chinese meaning,
  * the part of speech, the English meaning, and a sample sentence.
@@ -13,7 +13,9 @@
  * Ask stays in short points. Typing “what does X mean” while Ask is
  * selected still posts mode ask.
  * Command runs the line on the page. Import opens the chart photo flow.
- * Neither of those sends the Ask thread. The Worker host stays live-class-plus.
+ * Image can search or generate a picture once that is set up.
+ * Command, Import, and Image do not send the Ask thread. The Worker
+ * host stays live-class-plus.
  * Floor scroll does not move the ball. A drag still settles the ball
  * clear of desk name chips and the floor zoom bar, then remembers that spot.
  * Ask and Gloss stay in the small strip. Show class copies the current
@@ -21,9 +23,37 @@
  * a stretch; another drag adds another highlight. A short click clears
  * them. Closing the board, or a new Show class reply, clears them too.
  * Nothing is saved. The X, Esc, or a tap outside returns to that strip.
- * Cache stamp: 20261110e.
+ * Cache stamp: 20261202b.
  */
 (function (root) {
+  // Assigned here, before the IIFE calls boot() below.
+  var MODE_ICONS = {
+    ask: '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.6 3.15h9.05a1.85 1.85 0 0 1 1.85 1.85v4.45a1.85 1.85 0 0 1-1.85 1.85H6.7L3.45 14.1V11.3H2.6A1.85 1.85 0 0 1 .75 9.45V5a1.85 1.85 0 0 1 1.85-1.85z"/>',
+    dict: '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 3.85C6.45 2.95 3.85 2.8 2.2 3.55v8.35c1.65-.75 4.25-.55 5.8.4"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8 3.85c1.55-.9 4.15-1.05 5.8-.3v8.35c-1.65-.75-4.25-.55-5.8.4"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 3.85v8.45"/>',
+    command: '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M2.2 5.15h11.6M2.2 10.85h11.6"/><circle cx="6.05" cy="5.15" r="1.7" fill="currentColor"/><circle cx="10.35" cy="10.85" r="1.7" fill="currentColor"/>',
+    'import': '<path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6.15 3.7h3.7l.55 1.35h2.4A1.55 1.55 0 0 1 14.35 6.6v5.7a1.55 1.55 0 0 1-1.55 1.55H3.2A1.55 1.55 0 0 1 1.65 12.3V6.6A1.55 1.55 0 0 1 3.2 5.05h2.4l.55-1.35z"/><circle cx="8" cy="9.35" r="2.15" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+    image: '<rect x="2.15" y="2.7" width="11.7" height="10.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11.25" cy="5.45" r="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M2.7 11.35 5.6 7.15l2.15 2.1 2.2-2.7 3.35 3.85"/>'
+  };
+
+  function modeIconSvg(name) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var parsed = new DOMParser().parseFromString(
+      '<svg xmlns="http://www.w3.org/2000/svg">' + (MODE_ICONS[name] || '') + '</svg>',
+      'image/svg+xml'
+    );
+    var root = parsed.documentElement;
+    var child = root.firstChild;
+    while (child) {
+      var next = child.nextSibling;
+      svg.appendChild(document.importNode(child, true));
+      child = next;
+    }
+    return svg;
+  }
+
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (typeof document !== 'undefined') boot(root, api);
@@ -1294,33 +1324,53 @@
     sendBtn.type = 'submit';
     sendBtn.className = 'go';
     sendBtn.textContent = 'SEND';
+    var goPair = document.createElement('div');
+    goPair.className = 'go-pair';
+    goPair.hidden = true;
+    var searchBtn = document.createElement('button');
+    searchBtn.type = 'button';
+    searchBtn.className = 'go';
+    searchBtn.textContent = 'SEARCH';
+    searchBtn.setAttribute('data-go', 'search');
+    var generateBtn = document.createElement('button');
+    generateBtn.type = 'button';
+    generateBtn.className = 'go';
+    generateBtn.textContent = 'GENERATE';
+    generateBtn.setAttribute('data-go', 'generate');
+    goPair.appendChild(searchBtn);
+    goPair.appendChild(generateBtn);
     commandLine.appendChild(input);
     commandLine.appendChild(sendBtn);
+    commandLine.appendChild(goPair);
     var mode = 'ask';
     var askThread = api.createAskThread();
     var modeRow = document.createElement('div');
     modeRow.className = 'mode-row';
     modeRow.setAttribute('role', 'radiogroup');
     modeRow.setAttribute('aria-label', 'Assistant mode');
-    function makeModeChip(id, label, value, title) {
+    function makeModeChip(id, value, title) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'mode-chip';
       btn.id = id;
-      btn.textContent = label;
       btn.title = title;
+      btn.setAttribute('aria-label', title);
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', 'false');
       btn.setAttribute('data-mode', value);
+      btn.appendChild(modeIconSvg(value));
+      var sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = title;
+      btn.appendChild(sr);
       modeRow.appendChild(btn);
       return btn;
     }
-    var askBtn = makeModeChip('plusModeAsk', 'ASK', 'ask', 'Ask a question');
-    var dictBtn = makeModeChip('plusModeDict', 'DICT', 'dict', 'Meaning of a word or phrase');
-    var commandBtn = makeModeChip('plusModeCommand', 'COMMAND', 'command', 'Run a class control');
-    var chartBtn = makeModeChip('btnImportChart', 'IMPORT', 'import', 'Read a seating-chart photo and move desks by class number');
-    chartBtn.setAttribute('aria-label', 'Import chart');
-    dictBtn.setAttribute('aria-label', 'Dict');
+    var askBtn = makeModeChip('plusModeAsk', 'ask', 'Ask');
+    var dictBtn = makeModeChip('plusModeDict', 'dict', 'Dict');
+    var commandBtn = makeModeChip('plusModeCommand', 'command', 'Command');
+    var chartBtn = makeModeChip('btnImportChart', 'import', 'Import chart');
+    var imageBtn = makeModeChip('plusModeImage', 'image', 'Image');
     command.appendChild(commandLine);
     command.appendChild(modeRow);
     applyModeChrome();
@@ -1328,6 +1378,7 @@
     dictBtn.addEventListener('click', function () { setMode('dict'); });
     commandBtn.addEventListener('click', function () { setMode('command'); });
     chartBtn.addEventListener('click', function () { setMode('import'); });
+    imageBtn.addEventListener('click', function () { setMode('image'); });
 
     var reply = document.createElement('div');
     reply.className = 'plus-reply';
@@ -1510,14 +1561,17 @@
       var dicting = mode === 'dict';
       var commandMode = mode === 'command';
       var importing = mode === 'import';
+      var imaging = mode === 'image';
       input.placeholder = dicting
         ? 'A word or phrase\u2026'
-        : (ask ? 'Ask a question\u2026' : (commandMode ? '+1 name, pick, pairs\u2026' : 'Chart photo'));
+        : (ask ? 'Ask a question\u2026' : (commandMode ? '+1 name, pick, pairs\u2026' : (imaging ? 'A picture of\u2026' : 'Chart photo')));
       input.setAttribute('aria-label', dicting
         ? 'Word or phrase'
-        : (ask ? 'Ask a question' : (commandMode ? 'Command' : 'Import chart')));
+        : (ask ? 'Ask a question' : (commandMode ? 'Command' : (imaging ? 'A picture of' : 'Import chart'))));
       sendBtn.textContent = importing ? 'CHOOSE' : 'SEND';
-      [askBtn, dictBtn, commandBtn, chartBtn].forEach(function (btn) {
+      sendBtn.hidden = imaging;
+      goPair.hidden = !imaging;
+      [askBtn, dictBtn, commandBtn, chartBtn, imageBtn].forEach(function (btn) {
         var on = btn.getAttribute('data-mode') === mode;
         btn.classList.toggle('is-selected', on);
         btn.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -1525,8 +1579,8 @@
     }
 
     function setMode(next) {
-      if (next !== 'ask' && next !== 'dict' && next !== 'command' && next !== 'import') next = 'ask';
-      if (next === 'command' || next === 'import') askThread.reset();
+      if (next !== 'ask' && next !== 'dict' && next !== 'command' && next !== 'import' && next !== 'image') next = 'ask';
+      if (next === 'command' || next === 'import' || next === 'image') askThread.reset();
       mode = next;
       applyModeChrome();
       if (mode !== 'import' && openState) focusCommand();
@@ -2029,8 +2083,8 @@
         if (controller) controller.abort();
       }, 25000);
       // Ask sends the open-strip thread. Dict posts gloss and omits
-      // history. Command and Import never call send. A non-Ask caller
-      // still posts the line alone. glossing is fixed for this send.
+      // history. Command, Import, and Image never call send. A non-Ask
+      // caller still posts the line alone. glossing is fixed for this send.
       var glossing = mode === 'dict';
       var prior = mode === 'ask' ? askThread.snapshot() : [];
       var payload = glossing
@@ -2070,6 +2124,14 @@
       });
     }
 
+    function pictureNotReady(kind) {
+      showReply(kind === 'generate'
+        ? 'Picture generate isn\u2019t set up yet.'
+        : 'Picture search isn\u2019t set up yet.');
+    }
+    searchBtn.addEventListener('click', function () { pictureNotReady('search'); });
+    generateBtn.addEventListener('click', function () { pictureNotReady('generate'); });
+
     command.addEventListener('submit', function (e) {
       e.preventDefault();
       if (mode === 'import') {
@@ -2079,6 +2141,9 @@
       if (mode === 'command') {
         dispatchCommand(input.value);
         focusCommand();
+        return;
+      }
+      if (mode === 'image') {
         return;
       }
       send(input.value);

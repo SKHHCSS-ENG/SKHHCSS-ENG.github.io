@@ -99,8 +99,8 @@ test('Muse ball is an unmarked 44px api-mesh button; the strip is mesh mist', fu
   assert.doesNotMatch(html, /plus-badge/);
   assert.doesNotMatch(html, />\s*Live Class \+\s*</);
   assert.match(html, /Live Class \+/);
-  assert.match(html, /assistant\.css\?v=20261202a/);
-  assert.match(html, /assistant\.js\?v=20261110e/);
+  assert.match(html, /assistant\.css\?v=20261202b/);
+  assert.match(html, /assistant\.js\?v=20261202b/);
   assert.doesNotMatch(html, /— go\?/);
   assert.doesNotMatch(css, /\.home-ball[^}]*content:\s*["'][^"']+/);
 });
@@ -283,8 +283,7 @@ test('import chart stays on the ball and off the original page', function () {
   assert.doesNotMatch(html, /id="btnImportChart"/);
   assert.doesNotMatch(html, />\s*Import chart\s*</);
   assert.doesNotMatch(html, /mode-row|plusModeAsk|mode-chip/);
-  assert.match(js, /'btnImportChart', 'IMPORT'/);
-  assert.match(js, /chartBtn\.setAttribute\('aria-label', 'Import chart'\)/);
+  assert.match(js, /makeModeChip\('btnImportChart', 'import', 'Import chart'\)/);
   assert.match(js, /command\.appendChild\(modeRow\)/);
   assert.match(js, /title\.textContent = 'Import chart'/);
   assert.match(css, /\.plus-float \.mode-chip/);
@@ -298,22 +297,31 @@ test('import chart stays on the ball and off the original page', function () {
   assert.doesNotMatch(original, /mode-row/);
 });
 
-test('Ask, Dict, Command, and Import share one row under the text box', function () {
-  assert.match(js, /'plusModeAsk', 'ASK'/);
-  assert.match(js, /'plusModeDict', 'DICT', 'dict'/);
-  assert.match(js, /'plusModeCommand', 'COMMAND'/);
-  assert.match(js, /'btnImportChart', 'IMPORT'/);
+test('Ask, Dict, Command, Import, and Image share one row under the text box', function () {
+  assert.match(js, /makeModeChip\('plusModeAsk', 'ask', 'Ask'\)/);
+  assert.match(js, /makeModeChip\('plusModeDict', 'dict', 'Dict'\)/);
+  assert.match(js, /makeModeChip\('plusModeCommand', 'command', 'Command'\)/);
+  assert.match(js, /makeModeChip\('btnImportChart', 'import', 'Import chart'\)/);
+  assert.match(js, /makeModeChip\('plusModeImage', 'image', 'Image'\)/);
   assert.match(js, /sendBtn\.textContent = 'SEND'/);
   assert.match(js, /importing \? 'CHOOSE' : 'SEND'/);
+  assert.match(js, /sendBtn\.hidden = imaging/);
+  assert.match(js, /goPair\.hidden = !imaging/);
+  assert.match(js, /searchBtn\.textContent = 'SEARCH'/);
+  assert.match(js, /generateBtn\.textContent = 'GENERATE'/);
   assert.match(css, /\.plus-float \.command-strip\s*\{[^}]*gap:\s*0\.6rem/);
   assert.match(css, /\.plus-float \.command-line\s*\{[^}]*gap:\s*0\.55rem/);
   assert.match(js, /var mode = 'ask'/);
   assert.match(js, /if \(!wasOpen\) setMode\('ask'\)/);
   assert.match(css, /\.plus-float \.mode-row\s*\{[^}]*display:\s*flex/);
   assert.match(css, /\.plus-float \.mode-row\s*\{[^}]*flex-wrap:\s*nowrap/);
-  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*flex:\s*1 0 auto/);
-  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*min-width:\s*max-content/);
+  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*flex:\s*1 1 0/);
+  assert.doesNotMatch(css, /\.plus-float \.mode-chip\s*\{[^}]*min-width:\s*max-content/);
+  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*min-width:\s*0/);
   assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*height:\s*26px/);
+  assert.match(css, /\.plus-float \.mode-chip svg\s*\{[^}]*width:\s*16px/);
+  assert.match(css, /\.plus-float \.mode-chip svg\s*\{[^}]*height:\s*16px/);
+  assert.match(css, /\.plus-float \.command-strip \.go-pair\s*\{[^}]*grid-template-columns:\s*1fr 1fr/);
   assert.match(js, /var cap = 220/);
   assert.match(js, /var BALL = 44/);
   assert.doesNotMatch(css, /\.mode-chip\s*\{[^}]*min-height:\s*44px/);
@@ -348,7 +356,7 @@ test('Ask, Dict, Command, and Import share one row under the text box', function
   assert.match(sendFn, /if \(answered\.kind !== 'action'\) askThread\.remember\(text, api\.presentReply\(answered\)\)/);
   assert.doesNotMatch(sendFn, /glossRequestBody\(text,\s*(prior|history|askThread)/);
   var setModeFn = bootBody.slice(bootBody.indexOf('function setMode'), bootBody.indexOf('function dispatchCommand'));
-  assert.match(setModeFn, /if \(next === 'command' \|\| next === 'import'\) askThread\.reset\(\)/);
+  assert.match(setModeFn, /if \(next === 'command' \|\| next === 'import' \|\| next === 'image'\) askThread\.reset\(\)/);
   assert.doesNotMatch(setModeFn, /askLane|if \(next !== 'ask'\)/);
   var setOpenFn = bootBody.slice(bootBody.indexOf('function setOpen'), bootBody.indexOf('function focusCommand'));
   assert.match(setOpenFn, /\} else \{\s*askThread\.reset\(\)/);
@@ -357,14 +365,19 @@ test('Ask, Dict, Command, and Import share one row under the text box', function
   assert.equal(plus.DEFAULT_WORKER_URL, 'https://live-class-plus.skhhcss-eng.workers.dev');
 });
 
-test('ASK, DICT, COMMAND, and IMPORT are one row and there is no inner lane', function () {
-  assert.equal((js.match(/makeModeChip\('/g) || []).length, 4);
+test('ASK, DICT, COMMAND, IMPORT, and IMAGE are one icon row and there is no inner lane', function () {
+  assert.equal((js.match(/makeModeChip\('/g) || []).length, 5);
   assert.equal((js.match(/makeLaneChip\(/g) || []).length, 0);
-  var order = js.slice(js.indexOf("makeModeChip('plusModeAsk'"), js.indexOf("chartBtn.setAttribute('aria-label'"));
-  assert.match(order, /plusModeAsk', 'ASK'[\s\S]*plusModeDict', 'DICT', 'dict'[\s\S]*plusModeCommand', 'COMMAND'[\s\S]*btnImportChart', 'IMPORT'/);
+  var order = js.slice(js.indexOf("makeModeChip('plusModeAsk'"), js.indexOf("command.appendChild(commandLine)"));
+  assert.match(order, /plusModeAsk', 'ask', 'Ask'[\s\S]*plusModeDict', 'dict', 'Dict'[\s\S]*plusModeCommand', 'command', 'Command'[\s\S]*btnImportChart', 'import', 'Import chart'[\s\S]*plusModeImage', 'image', 'Image'/);
+  assert.ok(order.indexOf("plusModeImage") > order.indexOf("btnImportChart"));
   var makeMode = js.slice(js.indexOf('function makeModeChip'), js.indexOf('var askBtn'));
   assert.match(makeMode, /modeRow\.appendChild\(btn\)/);
+  assert.match(makeMode, /modeIconSvg\(value\)/);
+  assert.match(makeMode, /aria-label', title/);
+  assert.match(makeMode, /sr-only/);
   assert.doesNotMatch(makeMode, /askLaneRow|ask-lane/);
+  assert.doesNotMatch(makeMode, /btn\.textContent = /);
   var mounted = js.slice(js.indexOf('command.appendChild(commandLine)'), js.indexOf('applyModeChrome();'));
   assert.match(mounted, /command\.appendChild\(commandLine\);\s*command\.appendChild\(modeRow\);/);
   assert.doesNotMatch(mounted, /askLaneRow/);
@@ -372,17 +385,33 @@ test('ASK, DICT, COMMAND, and IMPORT are one row and there is no inner lane', fu
   assert.doesNotMatch(css, /ask-lane-row/);
   assert.match(css, /\.plus-float \.mode-row\s*\{[^}]*flex-wrap:\s*nowrap/);
   assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*overflow:\s*hidden/);
-  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*min-width:\s*max-content/);
-  assert.match(css, /\.plus-float \.mode-chip\s*\{[^}]*font-size:\s*0\.58rem/);
+  assert.doesNotMatch(css, /\.plus-float \.mode-chip\s*\{[^}]*min-width:\s*max-content/);
   assert.match(js, /A word or phrase\\u2026/);
   assert.match(js, /Ask a question\\u2026/);
+  assert.match(js, /A picture of\\u2026/);
   assert.match(js, /dictBtn\.addEventListener\('click', function \(\) \{ setMode\('dict'\)/);
+  assert.match(js, /imageBtn\.addEventListener\('click', function \(\) \{ setMode\('image'\)/);
   var bootBody = js.slice(js.indexOf('function boot('));
   var setModeFn = bootBody.slice(bootBody.indexOf('function setMode'), bootBody.indexOf('function dispatchCommand'));
   assert.match(setModeFn, /next !== 'dict'/);
-  assert.match(setModeFn, /if \(next === 'command' \|\| next === 'import'\) askThread\.reset\(\)/);
+  assert.match(setModeFn, /next !== 'image'/);
+  assert.match(setModeFn, /if \(next === 'command' \|\| next === 'import' \|\| next === 'image'\) askThread\.reset\(\)/);
   assert.doesNotMatch(setModeFn, /askLane/);
   assert.doesNotMatch(setModeFn, /if \(next !== 'ask'\)/);
+  assert.match(js, /Picture search isn\\u2019t set up yet/);
+  assert.match(js, /Picture generate isn\\u2019t set up yet/);
+  var submitAt = bootBody.indexOf("command.addEventListener('submit'");
+  var submit = bootBody.slice(submitAt, submitAt + 700);
+  assert.match(submit, /mode === 'image'/);
+  assert.match(submit, /if \(mode === 'image'\) \{\s*return;/);
+  assert.doesNotMatch(submit, /askRequestBody|askThread/);
+  var pictureFn = bootBody.slice(bootBody.indexOf('function pictureNotReady'), bootBody.indexOf("command.addEventListener('submit'"));
+  assert.match(pictureFn, /showReply\(/);
+  assert.doesNotMatch(pictureFn, /showClass:\s*true|fetch\(/);
+  assert.match(js, /MODE_ICONS/);
+  assert.ok(js.indexOf('var MODE_ICONS') < js.indexOf("if (typeof document !== 'undefined') boot(root, api)"));
+  assert.match(js, /viewBox', '0 0 16 16'/);
+  assert.match(js, /stroke="currentColor"/);
   var spark = fs.readFileSync(path.join(here, 'skins/spark.css'), 'utf8');
   var arcade = fs.readFileSync(path.join(here, 'skins/arcade.css'), 'utf8');
   assert.doesNotMatch(spark, /ask-lane|mode-chip/);
@@ -796,10 +825,10 @@ test('Show class copies an Ask or Gloss reply onto a centre board', function () 
 });
 
 test('Dict word card is five lines in order', function () {
-  assert.match(js, /Cache stamp: 20261110e/);
-  assert.match(css, /Cache stamp: 20261202a/);
-  assert.match(html, /assistant\.css\?v=20261202a/);
-  assert.match(html, /assistant\.js\?v=20261110e/);
+  assert.match(js, /Cache stamp: 20261202b/);
+  assert.match(css, /Cache stamp: 20261202b/);
+  assert.match(html, /assistant\.css\?v=20261202b/);
+  assert.match(html, /assistant\.js\?v=20261202b/);
 
   var structured = plus.glossCard({
     kind: 'gloss',
