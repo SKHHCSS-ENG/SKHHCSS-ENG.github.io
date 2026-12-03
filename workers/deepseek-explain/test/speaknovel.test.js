@@ -211,6 +211,7 @@ test("SpeakNovel returns the game schema and does not replace Ask or Explain", a
   assert.deepEqual(LIVE_ORIGINS, [
     "https://skhhcss-eng.github.io",
     "https://learning.hcs.edu.hk",
+    "https://eng.hcs.edu.hk",
   ]);
   assert.equal(MAX_BODY_BYTES, 4096);
   assert.equal(MAX_SPEAKNOVEL_BODY_BYTES, 24576);
