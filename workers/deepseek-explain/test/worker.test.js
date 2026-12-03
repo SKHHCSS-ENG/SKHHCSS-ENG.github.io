@@ -353,10 +353,11 @@ test("Ask is a page mode on the same worker and does not replace Explain", async
   }
 });
 
-test("GitHub Pages and the school LMS share one allowlist", async () => {
+test("GitHub Pages, the school LMS, and eng.hcs.edu.hk share one allowlist", async () => {
   assert.deepEqual(LIVE_ORIGINS, [
     "https://skhhcss-eng.github.io",
     "https://learning.hcs.edu.hk",
+    "https://eng.hcs.edu.hk",
   ]);
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async function () {
@@ -376,6 +377,18 @@ test("GitHub Pages and the school LMS share one allowlist", async () => {
     }), { DEEPSEEK_API_KEY: KEY });
     assert.equal(preflight.status, 204);
     assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), lms);
+
+    const custom = "https://eng.hcs.edu.hk";
+    const customPreflight = await handleRequest(new Request("https://deepseek-explain.example.workers.dev/", {
+      method: "OPTIONS",
+      headers: {
+        Origin: custom,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+      },
+    }), { DEEPSEEK_API_KEY: KEY });
+    assert.equal(customPreflight.status, 204);
+    assert.equal(customPreflight.headers.get("Access-Control-Allow-Origin"), custom);
 
     const ok = await handleRequest(post(cohesionBody, "203.0.113.90", lms), { DEEPSEEK_API_KEY: KEY });
     assert.equal(ok.status, 200);
